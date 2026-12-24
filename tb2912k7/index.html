@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>Trang có mật khẩu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f3f5f7;color:#1d2733;font:17px/1.5 system-ui,"Segoe UI",Arial,sans-serif}
+form{width:min(400px,calc(100vw - 32px));background:#fff;border:1px solid #d9dfe5;border-radius:8px;padding:28px}
+h1{font-size:22px;margin:0 0 16px}label{display:block;margin-bottom:6px}
+input[type=password],input[type=text]{width:100%;font:inherit;padding:10px 12px;border:1px solid #8b97a3;border-radius:6px}
+.s{display:flex;gap:8px;align-items:center;margin:10px 0 18px;font-size:15px}
+button{width:100%;font:inherit;font-weight:600;padding:11px;border:0;border-radius:6px;background:#1c4f82;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}:focus-visible{outline:3px solid #7fb0e0;outline-offset:2px}
+#t{min-height:26px;margin:12px 0 0;font-size:15px}#t.e{color:#b3261e}
+</style></head><body>
+<form id="f"><h1>Trang có mật khẩu</h1>
+<label for="p">Mật khẩu</label><input id="p" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+<label class="s"><input id="h" type="checkbox"> Hiện mật khẩu</label>
+<button id="b">Mở trang</button><p id="t" role="status"></p></form>
+<script>
+(()=>{const $=i=>document.getElementById(i);let tai;
+const bao=(s,e)=>{$('t').textContent=s;$('t').className=e?'e':''};
+const lay=()=>tai||(tai=fetch('d.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(x=>{tai=null;throw x}));
+lay().catch(()=>{});
+$('h').onchange=()=>$('p').type=$('h').checked?'text':'password';
+$('f').onsubmit=async ev=>{ev.preventDefault();const mk=$('p').value.trim();if(!mk)return bao('Vui lòng nhập mật khẩu.',1);
+ $('b').disabled=true;let d,g;
+ try{
+  bao('Đang tải nội dung…');try{d=await lay()}catch(x){return bao('Không tải được nội dung. Vui lòng kiểm tra mạng rồi thử lại.',1)}
+  bao('Đang mở…');
+  const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(mk),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:d.slice(0,16),iterations:3000000},k0,{name:'AES-GCM',length:256},false,['decrypt']);
+  try{g=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},k,d.slice(28))}catch(x){$('p').select();return bao('Mật khẩu chưa đúng. Vui lòng nhập lại, chú ý chữ hoa và chữ thường.',1)}
+  const h=await new Response(new Blob([g]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  document.open();document.write(h);document.close();
+ }catch(x){bao('Trình duyệt này không mở được trang. Vui lòng dùng Chrome hoặc Edge bản mới.',1)}
+ finally{if($('b'))$('b').disabled=false}};})();
+</script></body></html>
