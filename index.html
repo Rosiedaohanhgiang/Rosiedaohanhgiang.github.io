@@ -1248,22 +1248,23 @@
                     submitButton.textContent = 'Đang gửi...';
                     submitButton.disabled = true;
 
-                    // Đường link Web App Google Apps Script
-                    const googleWebAppUrl = "https://script.google.com/macros/s/AKfycbzEDcJmjBzKMppFOzh-lbkcQ-KyDqCF3YF2A7wCPGtPrEZYTT2a6EYPszKOiHj6n7Djxg/exec";
+                    // Google Form "Yêu cầu tư vấn từ hocnghehr.com" (thay Apps Script cũ đã trả về 404)
+                    const googleFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSc7Z6VQugmrOOcOiaPV5TumTVGarusDs8GS8m8LzcdqHoz0QA/formResponse";
                     
-                    fetch(googleWebAppUrl, {
+                    fetch(googleFormUrl, {
                         method: "POST",
-                        body: new FormData(this)
+                        mode: "no-cors", // Google Form không cho đọc phản hồi, chỉ báo lỗi khi mất mạng
+                        body: new URLSearchParams({
+                            "entry.628977035": name,
+                            "entry.1614605327": email,
+                            "entry.1356318399": phone,
+                            "entry.1982080601": message
+                        })
                     })
-                    .then(response => response.json())
-                    .then(data => {
-                        if(data.result === "success") {
-                            formMessage.textContent = 'Cảm ơn bạn! Yêu cầu đã được gửi thành công.';
-                            formMessage.className = 'text-center mb-4 p-3 rounded-lg bg-green-100 text-green-700 block';
-                            contactForm.reset();
-                        } else {
-                            throw new Error("Lỗi máy chủ");
-                        }
+                    .then(() => {
+                        formMessage.textContent = 'Cảm ơn bạn! Yêu cầu đã được gửi.';
+                        formMessage.className = 'text-center mb-4 p-3 rounded-lg bg-green-100 text-green-700 block';
+                        contactForm.reset();
                     })
                     .catch((err) => {
                         formMessage.textContent = 'Gửi thất bại! Vui lòng thử lại sau.';
