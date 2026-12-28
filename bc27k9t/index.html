@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Trang có mật khẩu</title>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#00498f;color:#14263a;font:18px/1.5 system-ui,"Segoe UI",Arial,sans-serif}
+form{width:min(440px,calc(100vw - 32px));background:#fff;border-radius:10px;padding:34px}h1{font-size:27px;margin:0 0 6px;line-height:1.25}p{margin:0 0 20px;color:#4d6176}label{display:block;font-weight:600;margin-bottom:6px}
+input[type=password],input[type=text]{width:100%;font:inherit;font-size:20px;padding:12px 14px;border:1px solid #7d92a6;border-radius:6px}.s{display:flex;gap:10px;align-items:center;margin:12px 0 0;font-size:16.5px;font-weight:400}.s input{width:20px;height:20px;accent-color:#00498f}
+button{width:100%;font:inherit;font-weight:700;padding:13px;border:0;border-radius:6px;background:#00498f;color:#fff;cursor:pointer;margin-top:20px}button:hover{background:#062c55}button:disabled{opacity:.65;cursor:default}:focus-visible{outline:3px solid #f2a516;outline-offset:2px}#t{min-height:27px;margin:14px 0 0;font-size:16.5px}#t.e{color:#b3261e;font-weight:600}</style></head><body>
+<form id="f"><h1>Trang có mật khẩu</h1><p>Nhập mật khẩu đã được gửi cho anh/chị để mở trang.</p><label for="p">Mật khẩu</label><input id="p" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+<label class="s"><input id="h" type="checkbox"> Hiện mật khẩu</label><label class="s"><input id="g" type="checkbox"> Ghi nhớ trên máy này</label><button id="b">Mở trang</button><p id="t" role="status"></p></form>
+<script>
+(()=>{const $=i=>document.getElementById(i),K='trang27k',S=crypto.subtle;let tai;
+if(!S||!window.DecompressionStream){$('t').textContent='Trình duyệt này quá cũ. Vui lòng dùng Chrome, Edge hoặc Safari bản mới.';$('t').className='e';$('b').disabled=true;return}
+const bao=(s,e)=>{$('t').textContent=s;$('t').className=e?'e':''},lay=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}),noi=()=>tai||(tai=lay('d.bin').catch(x=>{tai=null;throw x}));
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const giai=async(d,raw)=>S.decrypt({name:'AES-GCM',iv:d.slice(16,28)},await S.importKey('raw',raw,'AES-GCM',false,['decrypt']),d.slice(28));
+const mo=async(d,raw)=>{const g=await giai(d,raw),h=await new Response(new Blob([g]).stream().pipeThrough(new DecompressionStream('gzip'))).text();window.__pdf=async()=>giai(await lay('p.bin'),raw);document.open();document.write(h);document.close()};
+const kho=()=>{for(const s of[()=>sessionStorage,()=>localStorage])try{const v=s().getItem(K);if(v)return v}catch{}};
+$('h').onchange=()=>$('p').type=$('h').checked?'text':'password';
+(async()=>{const v=kho();if(!v){noi().catch(()=>{});return}try{const d=await noi(),[m,k]=v.split('.');if(m===b64(d.slice(0,16))){bao('Đang mở…');await mo(d,un(k))}}catch{bao('')}})();
+$('f').onsubmit=async ev=>{ev.preventDefault();const mk=$('p').value.trim();if(!mk)return bao('Vui lòng nhập mật khẩu.',1);$('b').disabled=true;
+ try{let d;bao('Đang tải nội dung…');try{d=await noi()}catch{return bao('Không tải được nội dung. Vui lòng kiểm tra mạng rồi thử lại.',1)}
+ bao('Đang mở…');const k0=await S.importKey('raw',new TextEncoder().encode(mk),'PBKDF2',false,['deriveBits']);const raw=await S.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:d.slice(0,16),iterations:3000000},k0,256);
+ try{await giai(d,raw)}catch{$('p').select();return bao('Mật khẩu chưa đúng. Vui lòng nhập lại, chú ý chữ hoa và chữ thường.',1)}
+ const v=b64(d.slice(0,16))+'.'+b64(raw);try{sessionStorage.setItem(K,v);$('g').checked&&localStorage.setItem(K,v)}catch{}
+ await mo(d,raw)}catch{bao('Trình duyệt này không mở được trang. Vui lòng dùng Chrome, Edge hoặc Safari bản mới.',1)}finally{if($('b'))$('b').disabled=false}}})();
+</script></body></html>
