@@ -1,0 +1,115 @@
+1
+00:00:00,000 --> 00:00:02,150
+“Tăng số lượng người dùng nền tảng.”
+
+2
+00:00:02,160 --> 00:00:03,190
+Nghe quen không?
+
+3
+00:00:03,200 --> 00:00:05,750
+Rất nhiều công ty viết mục tiêu kiểu này.
+
+4
+00:00:05,760 --> 00:00:06,870
+Không truyền cảm hứng,
+
+5
+00:00:06,880 --> 00:00:07,830
+không rõ về mức độ:
+
+6
+00:00:07,840 --> 00:00:09,110
+tăng bao nhiêu là đủ?
+
+7
+00:00:09,120 --> 00:00:10,990
+Nó quá chung, không khác biệt.
+
+8
+00:00:11,000 --> 00:00:14,510
+Để giúp chúng ta dễ nhớ và áp dụng
+
+9
+00:00:14,520 --> 00:00:17,670
+thì xin giới thiệu một nguyên tắc viết mục tiêu.
+
+10
+00:00:17,680 --> 00:00:18,749
+Truyền cảm hứng:
+
+11
+00:00:18,759 --> 00:00:21,630
+Một mục tiêu tốt phải khơi gợi được cảm xúc,
+
+12
+00:00:21,640 --> 00:00:24,910
+khiến người nghe muốn bắt tay vào làm ngay.
+
+13
+00:00:24,920 --> 00:00:25,790
+Tham vọng:
+
+14
+00:00:25,800 --> 00:00:28,630
+mục tiêu OKR không phải là cái dễ đạt,
+
+15
+00:00:28,640 --> 00:00:32,750
+nó phải đủ lớn để đội nhóm phải vươn mình, phải đổi mới sáng tạo.
+
+16
+00:00:32,760 --> 00:00:33,470
+Đáng nhớ:
+
+17
+00:00:33,480 --> 00:00:36,230
+mục tiêu càng ngắn, dễ hiểu, dễ nhớ
+
+18
+00:00:36,240 --> 00:00:38,190
+thì càng dễ lan tỏa trong tổ chức.
+
+19
+00:00:38,200 --> 00:00:38,990
+Liên quan:
+
+20
+00:00:39,000 --> 00:00:41,269
+Mục tiêu phải gắn với chiến lược lớn.
+
+21
+00:00:41,279 --> 00:00:44,830
+“Trở thành nền tảng giáo dục trực tuyến được yêu thích nhất tại Việt Nam.”
+
+22
+00:00:44,840 --> 00:00:47,150
+Chỉ nghe thôi là đã thấy có động lực rồi,
+
+23
+00:00:47,160 --> 00:00:49,870
+thấy rõ hình ảnh khách hàng yêu mến, tin tưởng.
+
+24
+00:00:49,880 --> 00:00:52,750
+Chúng ta hãy tự hỏi bốn câu hỏi sau.
+
+25
+00:00:52,760 --> 00:00:54,550
+Mục tiêu này có truyền cảm hứng
+
+26
+00:00:54,560 --> 00:00:56,750
+và thúc đẩy đội nhóm không?
+
+27
+00:00:56,760 --> 00:00:59,750
+Nó có mô tả trạng thái tương lai rõ ràng không?
+
+28
+00:00:59,760 --> 00:01:02,550
+Nó có thể đạt được trong chu kỳ OKR không?
+
+29
+00:01:02,560 --> 00:01:06,830
+Nó có rõ ràng để mọi người đều hiểu và hướng đến một cách nhất quán không?

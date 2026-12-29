@@ -1,0 +1,247 @@
+1
+00:00:00,000 --> 00:00:02,549
+Bao nhiêu trong số chúng ta
+
+2
+00:00:02,559 --> 00:00:04,950
+cảm thấy cuộc họp đó thực sự hiệu quả?
+
+3
+00:00:04,960 --> 00:00:07,030
+Và bao nhiêu người cảm thấy
+
+4
+00:00:07,040 --> 00:00:10,350
+là nó thường lan man, xa đà và cháy giờ?
+
+5
+00:00:10,360 --> 00:00:12,470
+Trong một cuộc họp giao ban đầu tuần,
+
+6
+00:00:12,480 --> 00:00:14,270
+quản lý marketing báo cáo:
+
+7
+00:00:14,280 --> 00:00:15,550
+“Tuần này
+
+8
+00:00:15,560 --> 00:00:17,710
+ưu tiên đẩy mạnh sản phẩm A,
+
+9
+00:00:17,720 --> 00:00:20,510
+nhưng đang có rào cản là tuần trước
+
+10
+00:00:20,520 --> 00:00:23,390
+vận hành giao chậm hơn 20% đơn,
+
+11
+00:00:23,400 --> 00:00:25,110
+khách phàn nàn rất nhiều.”
+
+12
+00:00:25,120 --> 00:00:27,270
+Quản lý vận hành ngay lập tức phản đối:
+
+13
+00:00:27,280 --> 00:00:30,110
+“Ôi, team của tôi quá tải rồi,
+
+14
+00:00:30,120 --> 00:00:33,150
+vì marketing chạy chương trình đột xuất mà không báo trước
+
+15
+00:00:33,160 --> 00:00:34,909
+cái số lượng dự kiến,
+
+16
+00:00:34,919 --> 00:00:38,789
+nên là đơn tăng 200% thì làm sao chúng tôi xoay xở kịp?”
+
+17
+00:00:38,799 --> 00:00:42,309
+Một bên thì đổ lỗi, một bên thì phòng thủ.
+
+18
+00:00:42,319 --> 00:00:43,830
+Không khí bắt đầu căng thẳng.
+
+19
+00:00:43,840 --> 00:00:46,510
+Vậy thì anh chị sẽ làm gì tiếp theo?
+
+20
+00:00:46,520 --> 00:00:51,430
+Lúc này CEO muốn cố gắng giải quyết vấn đề ngay tại chỗ,
+
+21
+00:00:51,440 --> 00:00:53,230
+và CEO nói:
+
+22
+00:00:53,240 --> 00:00:55,270
+“Tại sao marketing không thông báo?
+
+23
+00:00:55,280 --> 00:00:56,910
+Quy trình làm việc thế nào?”
+
+24
+00:00:56,920 --> 00:00:58,110
+Marketing nói:
+
+25
+00:00:58,120 --> 00:01:01,190
+“Em có gửi email, nhưng mà vận hành không xác nhận.”
+
+26
+00:01:01,200 --> 00:01:02,630
+Vận hành nói:
+
+27
+00:01:02,640 --> 00:01:06,150
+“Email đó không nói rõ dự kiến số lượng tăng đột biến.”
+
+28
+00:01:06,160 --> 00:01:07,350
+Hậu quả là
+
+29
+00:01:07,360 --> 00:01:09,110
+hai mươi phút qua,
+
+30
+00:01:09,120 --> 00:01:11,390
+mọi người đã quá xa đà vào tranh luận.
+
+31
+00:01:11,400 --> 00:01:14,110
+Các quản lý khác, nhân sự, kế toán
+
+32
+00:01:14,120 --> 00:01:16,590
+phải ngồi nghe một vấn đề không liên quan,
+
+33
+00:01:16,600 --> 00:01:18,310
+và cuộc họp cháy giờ.
+
+34
+00:01:18,320 --> 00:01:21,030
+Thay vì cố gắng giải quyết vấn đề ngay tại chỗ,
+
+35
+00:01:21,040 --> 00:01:24,070
+CEO tập trung vào hành động tiếp theo:
+
+36
+00:01:24,080 --> 00:01:25,190
+ngay lập tức
+
+37
+00:01:25,200 --> 00:01:28,230
+dừng tranh luận và điều phối để tìm xem
+
+38
+00:01:28,240 --> 00:01:30,310
+hành động tiếp theo là gì.
+
+39
+00:01:30,320 --> 00:01:31,669
+“Cảm ơn hai bộ phận.
+
+40
+00:01:31,679 --> 00:01:33,589
+Vấn đề quy trình này quan trọng,
+
+41
+00:01:33,600 --> 00:01:36,990
+nhưng chúng ta không thể thiết kế lại nó trong năm phút này.
+
+42
+00:01:37,000 --> 00:01:39,710
+Thư ký ghi lại, chúng ta sẽ họp riêng.”
+
+43
+00:01:39,720 --> 00:01:42,029
+Và CEO hỏi về hiện tại:
+
+44
+00:01:42,039 --> 00:01:43,869
+“Chị A marketing,
+
+45
+00:01:43,879 --> 00:01:47,469
+chị cần gì tức thời từ vận hành để tiếp tục chương trình tuần này?”
+
+46
+00:01:47,479 --> 00:01:49,949
+CEO hỏi về cam kết và điều kiện:
+
+47
+00:01:49,959 --> 00:01:51,709
+“Anh B vận hành,
+
+48
+00:01:51,719 --> 00:01:53,349
+anh có làm được không?
+
+49
+00:01:53,359 --> 00:01:54,310
+Nếu không,
+
+50
+00:01:54,320 --> 00:01:56,830
+anh cần gì từ marketing để làm được?”
+
+51
+00:01:56,840 --> 00:01:58,550
+Sau năm phút điều phối,
+
+52
+00:01:58,560 --> 00:02:01,589
+CEO chốt ba hành động tiếp theo.
+
+53
+00:02:01,600 --> 00:02:03,789
+Và giao thư ký ghi lại.
+
+54
+00:02:03,799 --> 00:02:07,189
+Vận hành xử lý dứt điểm 100% đơn tồn tuần trước.
+
+55
+00:02:07,199 --> 00:02:08,989
+Hành động hai, phối hợp:
+
+56
+00:02:08,999 --> 00:02:12,549
+marketing gửi forecast số lượng chín giờ sáng hằng ngày,
+
+57
+00:02:12,559 --> 00:02:14,629
+vận hành cam kết về nguồn lực.
+
+58
+00:02:14,639 --> 00:02:16,389
+Hành động ba, gốc rễ:
+
+59
+00:02:16,399 --> 00:02:20,149
+marketing và vận hành họp ba mươi phút thống nhất về quy trình.
+
+60
+00:02:20,159 --> 00:02:22,749
+Nhiệm vụ của lãnh đạo trong cuộc họp giao ban
+
+61
+00:02:22,759 --> 00:02:25,349
+không phải là tìm ra giải pháp cuối cùng,
+
+62
+00:02:25,359 --> 00:02:28,269
+mà là tạo ra hành động tiếp theo rõ ràng nhất.
