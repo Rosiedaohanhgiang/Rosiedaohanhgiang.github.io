@@ -51,7 +51,7 @@ li{margin-bottom:6px}#gops{font-weight:600;font-size:20px;cursor:pointer;min-hei
 <section id="home" class="band" hidden><div class="in"><h2>Bốn cuộc họp khó nhất trong năm của Mai</h2><p style="max-width:62ch;margin-top:8px">Mai là trưởng phòng nhân sự một chuỗi bán lẻ 900 người. Giỏi nghề, thương người, và hay về tay không sau khi gặp CEO. Lần này bạn ngồi vào ghế của Mai. Cuộc họp nào giống chuyện của bạn nhất?</p><div id="cards"></div>
 <ol class="rounds"><li><b>Vòng 1. Chọn câu để nói</b>Khoảng 3 phút, không cần đăng nhập. Nói hụt thì được nói lại ngay.</li><li><b>Vòng 2. Tự nói bằng lời của bạn</b>AI đóng CEO và CFO, hỏi theo đúng câu bạn vừa nói rồi chấm điểm.</li><li><b>Vòng 3. Dùng số của công ty bạn</b>Rời phòng họp với tờ trình một trang để mang vào cuộc họp thật.</li></ol>
 <h2 style="margin:48px 0 8px">Năm điểm cần gỡ và năm điểm thắng</h2><p style="max-width:65ch;margin-bottom:18px">Mỗi câu CEO hỏi đều nhắm vào một trong năm chỗ này. Nhóm lại từ các nghiên cứu ghi bên dưới, phần lớn ở nước ngoài, chưa phải thống kê về người làm nhân sự Việt Nam.</p><div id="five"></div></div></section>
-<section id="play" class="band" hidden><div class="in grid"><div><h2 id="ph"></h2><div id="opts" aria-live="polite"></div><div class="row"><button data-a="home">Rời phòng họp</button></div></div>
+<section id="play" class="band" hidden><div class="in grid"><div><h2 id="ph"></h2><div id="opts" aria-live="polite"></div><div id="tu" style="margin-top:16px" hidden></div><div class="row"><button data-a="home">Rời phòng họp</button></div></div>
 <aside class="facts"><h3>Bạn có trong tay</h3><p class="small">Mai, công ty và số liệu đều là hư cấu</p><ul id="dossier"></ul><details><summary>Từ cần biết</summary><dl class="gl"><dt>Hòa vốn</dt><dd>Mức doanh thu tăng thêm đủ trả cho khoản chi. Lấy khoản chi chia cho biên lợi nhuận gộp.</dd><dt>Biên lợi nhuận gộp</dt><dd>Bán 100 đồng, trừ tiền hàng, còn lại bao nhiêu. Công ty mẫu còn 33,3 đồng.</dd><dt>Lợi nhuận trước thuế</dt><dd>Phần còn lại sau mọi chi phí, trước khi nộp thuế.</dd></dl></details></aside></div></section>
 <section id="res" class="band" hidden><div class="in"><div class="grid"><div id="rcard" class="vcard"></div><div id="rfb"></div></div><div id="rsheet" style="margin-top:40px;max-width:820px"></div></div></section>
 <section id="prep" class="band"><div class="in grid"><div>
@@ -267,7 +267,7 @@ const v=vals();$('nums').innerHTML=[...K[S.kind].f.map(f=>[f[0],f[1],S.kind+f[0]
 $('open').value=S.open[S.kind];$('lv').innerHTML=Object.entries(LV).map(([k,x])=>`<button data-l="${k}" aria-pressed="${k===S.lv}">${x[0]}</button>`).join('');$('lvt').textContent=LV[S.lv][1];$('pdl').innerHTML=P[S.kind].d.map(x=>`<li>${x}</li>`).join('');facts()}
 function say(w,t){$('say').innerHTML=`<b>${esc(NAME[w]||w)}</b>${esc(t)}`}
 function draw(){gop();for(const s of['home','intro','play','res','prep','meet','end'])$(s).hidden=S.stage!==s;$('lead').parentNode.hidden=S.stage!=='home';
-if(S.stage==='home'){home();say('CEO','Mời bạn vào. Bạn muốn chúng tôi quyết định điều gì?')}if(S.stage==='intro')intro();if(S.stage==='play')play();if(S.stage==='res')res();else $('rsheet').innerHTML='';
+if(S.stage==='home'){home();say('CEO','Mời bạn vào. Bạn muốn chúng tôi quyết định điều gì?')}if(S.stage==='intro')intro();if(S.stage==='play'){play();tu()}if(S.stage==='res')res();else $('rsheet').innerHTML='';
 if(S.stage==='prep'){prep();say('CEO','Mời bạn vào. Bạn muốn chúng tôi quyết định điều gì, và vì sao phải là bây giờ?')}
 if(S.stage==='meet'){const q=S.turns.filter(t=>t.who!=='HR');const last=q[q.length-1];if(last)say(last.who,last.text);
 $('qh').textContent=busy?'Họ đang cân nhắc câu trả lời':`Câu hỏi ${Math.max(1,q.length)} trên ${N}`;
@@ -383,6 +383,14 @@ const GQ=[['ket','Chỗ nào làm bạn bí, chán hoặc thấy không giống 
 ['lai','Bạn có muốn quay lại họp thêm một cuộc nữa không?',['Có, muốn ngay','Có, khi sắp họp thật','Không'],'Vì sao?'],
 ['tra','Nếu dùng được cả năm, với chuyện và số của công ty bạn, mức nào bạn thấy đáng trả?',['Không trả','Dưới 1 triệu','1 đến 2 triệu','2 đến 3 triệu','Trên 3 triệu'],'Phải có thêm gì thì bạn mới trả?']];
 const G={};
+// Tự gõ câu trả lời trước khi chọn: không chấm bằng AI, chỉ đặt cạnh câu CEO gật đầu. Câu gõ được gửi ẩn danh về biểu mẫu góp ý.
+function tu(){const L=S.pl,o=L.pick,key=S.kind+L.i,m=S.mine?.[key],q=P[S.kind].q[L.i],b=$('tu');b.innerHTML='';b.hidden=o>0||(o==null&&L.tried.length>0&&!m);if(b.hidden)return;
+if(o===0){if(!m){b.hidden=true;return}b.innerHTML=`<div class="note"><h3>Câu bạn tự nói lúc nãy</h3><p id="tum"></p><p style="margin-top:10px">Đặt cạnh câu ở trên: câu của bạn đã làm được điều này chưa?<br><b>${W[q[2]][2]}</b></p></div>`;$('tum').textContent=m;return}
+if(m){b.innerHTML='<p role="status" tabindex="-1" id="tus">Đã ghi câu của bạn. Giờ chọn một câu ở trên, khi chọn trúng bạn sẽ thấy hai câu đặt cạnh nhau.</p>';return}
+b.innerHTML='<details><summary>Muốn thử sức hơn? Tự nói câu của bạn trước khi chọn</summary><label for="tut" style="display:block;margin-top:8px">Bạn sẽ nói gì?</label><textarea id="tut" maxlength="600" rows="3"></textarea><div class="row"><button id="tub" type="button">Gửi câu của tôi</button></div><p class="small" style="margin-top:8px">Câu này được gửi ẩn danh về Build Talents để soạn câu hỏi sát thực tế hơn. Đừng ghi tên công ty hay tên người.</p></details>';
+$('tub').onclick=()=>{const t=$('tut').value.trim();if(!t){$('tut').focus();return}S.mine={...S.mine,[key]:t};
+fetch('https://docs.google.com/forms/d/e/1FAIpQLSfQ8bEtXXJWc7GALtz8CROxWBMV2rW9Cgn8m3aBY6rT3gjGKg/formResponse',{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.849240816':`CÂU TỰ NÓI | ${P[S.kind].t} | ${q[1]}\n${t}`})}).catch(()=>{});
+tu();$('tus').focus({preventScroll:true})}}
 function gopText(){const lg=S.log||[],pl=S.stage==='play'?`đang ở câu ${S.pl.i+1} cuộc “${P[S.kind].t}”`:'';
 return ['GÓP Ý PHÒNG HỌP CEO','Đã họp xong: '+(lg.length?lg.map(([k,n])=>`${P[k].t} (${n}/4)`).join(', '):'chưa cuộc nào')+(S.r2?', có tự nói ở vòng 2':'')+(pl?', '+pl:''),...GQ.map(([k,q],i)=>`${i+1}. ${q}\n${[G[k],$('g_'+k).value.trim()].filter(Boolean).join('. ')||'(bỏ trống)'}`)].join('\n')}
 function gop(){if(S.stage==='res'&&!S.pl.done){S.pl.done=1;S.log=[...(S.log||[]),[S.kind,S.pl.first.filter(x=>x==='w').length]]}
