@@ -7,7 +7,7 @@
 form{width:min(400px,calc(100vw - 32px));background:#fff;border:1px solid #d9dfe5;border-radius:8px;padding:28px}
 h1{font-size:22px;margin:0 0 16px}label{display:block;margin-bottom:6px}
 input[type=password],input[type=text]{width:100%;font:inherit;padding:10px 12px;border:1px solid #8b97a3;border-radius:6px}
-.s{display:flex;gap:8px;align-items:center;margin:10px 0 18px;font-size:15px}
+.s{display:flex;gap:8px;align-items:center;margin:10px 0 0;font-size:15px}#b{margin-top:18px}
 button{width:100%;font:inherit;font-weight:600;padding:11px;border:0;border-radius:6px;background:#1c4f82;color:#fff;cursor:pointer}
 button:disabled{opacity:.6;cursor:default}:focus-visible{outline:3px solid #7fb0e0;outline-offset:2px}
 #t{min-height:26px;margin:12px 0 0;font-size:15px}#t.e{color:#b3261e}
@@ -15,23 +15,33 @@ button:disabled{opacity:.6;cursor:default}:focus-visible{outline:3px solid #7fb0
 <form id="f"><h1>Trang có mật khẩu</h1>
 <label for="p">Mật khẩu</label><input id="p" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
 <label class="s"><input id="h" type="checkbox"> Hiện mật khẩu</label>
+<label class="s"><input id="n" type="checkbox"> Ghi nhớ trên máy này trong 30 ngày</label>
 <button id="b">Mở trang</button><p id="t" role="status"></p></form>
 <script>
 (()=>{const $=i=>document.getElementById(i);let tai;
 const bao=(s,e)=>{$('t').textContent=s;$('t').className=e?'e':''};
 const lay=()=>tai||(tai=fetch('d.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(x=>{tai=null;throw x}));
+const kho=(m,f)=>new Promise((ok,no)=>{const q=indexedDB.open('tb2912k7',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onerror=()=>no(q.error);q.onsuccess=()=>{const c=q.result,t=c.transaction('k',m),r=f(t.objectStore('k'));t.oncomplete=()=>{c.close();ok(r.result)};t.onerror=()=>{c.close();no(t.error)}}});
+const mo=async(k,d)=>{const g=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},k,d.slice(28));return new Response(new Blob([g]).stream().pipeThrough(new DecompressionStream('gzip'))).text()};
+const hien=h=>{document.open();document.write(h);document.close()};
 lay().catch(()=>{});
+(async()=>{let x;try{x=await kho('readonly',s=>s.get('k'))}catch(e){return}if(!x)return;
+ if(x.het<Date.now())return kho('readwrite',s=>s.delete('k'));
+ $('b').disabled=true;bao('Đang mở trang đã ghi nhớ…');let d,h;
+ try{d=await lay()}catch(e){$('b').disabled=false;return bao('Không tải được nội dung. Vui lòng kiểm tra mạng rồi tải lại trang.',1)}
+ try{h=await mo(x.k,d)}catch(e){await kho('readwrite',s=>s.delete('k'));$('b').disabled=false;return bao('Vui lòng nhập lại mật khẩu.')}
+ window.__nho=1;hien(h)})();
 $('h').onchange=()=>$('p').type=$('h').checked?'text':'password';
 $('f').onsubmit=async ev=>{ev.preventDefault();const mk=$('p').value.trim();if(!mk)return bao('Vui lòng nhập mật khẩu.',1);
- $('b').disabled=true;let d,g;
+ $('b').disabled=true;let d,h;
  try{
   bao('Đang tải nội dung…');try{d=await lay()}catch(x){return bao('Không tải được nội dung. Vui lòng kiểm tra mạng rồi thử lại.',1)}
   bao('Đang mở…');
   const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(mk),'PBKDF2',false,['deriveKey']);
   const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:d.slice(0,16),iterations:3000000},k0,{name:'AES-GCM',length:256},false,['decrypt']);
-  try{g=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},k,d.slice(28))}catch(x){$('p').select();return bao('Mật khẩu chưa đúng. Vui lòng nhập lại, chú ý chữ hoa và chữ thường.',1)}
-  const h=await new Response(new Blob([g]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
-  document.open();document.write(h);document.close();
+  try{h=await mo(k,d)}catch(x){$('p').select();return bao('Mật khẩu chưa đúng. Vui lòng nhập lại, chú ý chữ hoa và chữ thường.',1)}
+  if($('n').checked)try{await kho('readwrite',s=>s.put({k,het:Date.now()+2592e6},'k'));window.__nho=1}catch(x){}
+  hien(h);
  }catch(x){bao('Trình duyệt này không mở được trang. Vui lòng dùng Chrome hoặc Edge bản mới.',1)}
  finally{if($('b'))$('b').disabled=false}};})();
 </script></body></html>
