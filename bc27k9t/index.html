@@ -5,21 +5,26 @@ form{width:min(440px,calc(100vw - 32px));background:#fff;border-radius:10px;padd
 input[type=password],input[type=text]{width:100%;font:inherit;font-size:20px;padding:12px 14px;border:1px solid #7d92a6;border-radius:6px}.s{display:flex;gap:10px;align-items:center;margin:12px 0 0;font-size:16.5px;font-weight:400}.s input{width:20px;height:20px;accent-color:#00498f}
 button{width:100%;font:inherit;font-weight:700;padding:13px;border:0;border-radius:6px;background:#00498f;color:#fff;cursor:pointer;margin-top:20px}button:hover{background:#062c55}button:disabled{opacity:.65;cursor:default}:focus-visible{outline:3px solid #f2a516;outline-offset:2px}#t{min-height:27px;margin:14px 0 0;font-size:16.5px}#t.e{color:#b3261e;font-weight:600}</style></head><body>
 <form id="f"><h1>Trang có mật khẩu</h1><p>Nhập mật khẩu đã được gửi cho anh/chị để mở trang.</p><label for="p">Mật khẩu</label><input id="p" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
-<label class="s"><input id="h" type="checkbox"> Hiện mật khẩu</label><label class="s"><input id="g" type="checkbox"> Ghi nhớ trên máy này</label><button id="b">Mở trang</button><p id="t" role="status"></p></form>
+<label class="s"><input id="h" type="checkbox"> Hiện mật khẩu</label><label class="s"><input id="g" type="checkbox"> Ghi nhớ trên máy này trong 30 ngày</label><button id="b">Mở trang</button><p id="t" role="status"></p></form>
 <script>
 (()=>{const $=i=>document.getElementById(i),K='trang27k',S=crypto.subtle;let tai;
 if(!S||!window.DecompressionStream){$('t').textContent='Trình duyệt này quá cũ. Vui lòng dùng Chrome, Edge hoặc Safari bản mới.';$('t').className='e';$('b').disabled=true;return}
 const bao=(s,e)=>{$('t').textContent=s;$('t').className=e?'e':''},lay=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}),noi=()=>tai||(tai=lay('d.bin').catch(x=>{tai=null;throw x}));
 const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-const giai=async(d,raw)=>S.decrypt({name:'AES-GCM',iv:d.slice(16,28)},await S.importKey('raw',raw,'AES-GCM',false,['decrypt']),d.slice(28));
-const mo=async(d,raw)=>{const g=await giai(d,raw),h=await new Response(new Blob([g]).stream().pipeThrough(new DecompressionStream('gzip'))).text();window.__pdf=async()=>giai(await lay('p.bin'),raw);document.open();document.write(h);document.close()};
-const kho=()=>{for(const s of[()=>sessionStorage,()=>localStorage])try{const v=s().getItem(K);if(v)return v}catch{}};
+const giai=(d,k)=>S.decrypt({name:'AES-GCM',iv:d.slice(16,28)},k,d.slice(28)),nap=raw=>S.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+const db=(m,f)=>new Promise((ok,no)=>{const q=indexedDB.open(K,1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onerror=()=>no(q.error);q.onsuccess=()=>{const c=q.result,t=c.transaction('k',m),r=f(t.objectStore('k'));t.oncomplete=()=>{c.close();ok(r.result)};t.onerror=t.onabort=()=>{c.close();no(t.error)}}});
+const xoa=()=>{try{localStorage.removeItem(K)}catch{}return db('readwrite',s=>s.delete('k')).catch(()=>{})},ghi=(m,k)=>db('readwrite',s=>s.put({m,k,het:Date.now()+2592e6},'k'));
+const nut=async()=>{let x;try{x=await db('readonly',s=>s.get('k'))}catch{}const f=document.querySelector('footer .w');if(!x||!f)return;const b=document.createElement('button');b.type='button';b.id='xnho';b.textContent='Xóa ghi nhớ mật khẩu trên máy này';b.style.cssText='font:inherit;color:#00498f;background:none;border:0;padding:8px 0;text-decoration:underline;cursor:pointer';b.onclick=async()=>{await xoa();try{sessionStorage.removeItem(K)}catch{}location.reload()};f.insertBefore(b,f.lastElementChild)};
+const mo=async(d,k)=>{const g=await giai(d,k),h=await new Response(new Blob([g]).stream().pipeThrough(new DecompressionStream('gzip'))).text();window.__pdf=async()=>giai(await lay('p.bin'),k);document.open();document.write(h);document.close();nut()};
+const kho=async m=>{try{const v=sessionStorage.getItem(K);if(v){const[a,k]=v.split('.');if(a===m)return nap(un(k))}}catch{}
+ try{const v=localStorage.getItem(K);if(v){const[a,k]=v.split('.');localStorage.removeItem(K);if(a===m)await ghi(m,await nap(un(k)))}}catch{}
+ try{const x=await db('readonly',s=>s.get('k'));if(x){if(x.m===m&&x.het>Date.now())return x.k;await xoa()}}catch{}};
 $('h').onchange=()=>$('p').type=$('h').checked?'text':'password';
-(async()=>{const v=kho();if(!v){noi().catch(()=>{});return}try{const d=await noi(),[m,k]=v.split('.');if(m===b64(d.slice(0,16))){bao('Đang mở…');await mo(d,un(k))}}catch{bao('')}})();
+(async()=>{let d;try{d=await noi()}catch{return}const k=await kho(b64(d.slice(0,16)));if(!k||$('b').disabled)return;$('b').disabled=true;bao('Đang mở…');try{await mo(d,k)}catch{await xoa();try{sessionStorage.removeItem(K)}catch{}if($('b')){$('b').disabled=false;bao('Vui lòng nhập lại mật khẩu.')}}})();
 $('f').onsubmit=async ev=>{ev.preventDefault();const mk=$('p').value.trim();if(!mk)return bao('Vui lòng nhập mật khẩu.',1);$('b').disabled=true;
  try{let d;bao('Đang tải nội dung…');try{d=await noi()}catch{return bao('Không tải được nội dung. Vui lòng kiểm tra mạng rồi thử lại.',1)}
  bao('Đang mở…');const k0=await S.importKey('raw',new TextEncoder().encode(mk),'PBKDF2',false,['deriveBits']);const raw=await S.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:d.slice(0,16),iterations:3000000},k0,256);
- try{await giai(d,raw)}catch{$('p').select();return bao('Mật khẩu chưa đúng. Vui lòng nhập lại, chú ý chữ hoa và chữ thường.',1)}
- const v=b64(d.slice(0,16))+'.'+b64(raw);try{sessionStorage.setItem(K,v);$('g').checked&&localStorage.setItem(K,v)}catch{}
- await mo(d,raw)}catch{bao('Trình duyệt này không mở được trang. Vui lòng dùng Chrome, Edge hoặc Safari bản mới.',1)}finally{if($('b'))$('b').disabled=false}}})();
+ const k=await nap(raw);try{await giai(d,k)}catch{$('p').select();return bao('Mật khẩu chưa đúng. Vui lòng nhập lại, chú ý chữ hoa và chữ thường.',1)}
+ const m=b64(d.slice(0,16));try{sessionStorage.setItem(K,m+'.'+b64(raw))}catch{}if($('g').checked)try{await ghi(m,k)}catch{}
+ await mo(d,k)}catch{bao('Trình duyệt này không mở được trang. Vui lòng dùng Chrome, Edge hoặc Safari bản mới.',1)}finally{if($('b'))$('b').disabled=false}}})();
 </script></body></html>
